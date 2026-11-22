@@ -14,3 +14,9 @@ Pubblicata su: `ghcr.io/sidimam/wazuh-agent-docker` (tag = versione Wazuh + `lat
 1. aggiorna `VERSION` (es. `4.15.0`) e, se serve, l'`ARG WAZUH_VERSION` nel `Dockerfile`;
 2. `git push`: GitHub Actions ricostruisce e pubblica il nuovo tag;
 3. su Unraid cambia il tag del container e aggiorna.
+
+## Icona
+`icon.png` è il logo Wazuh con un cappello: Unraid lo legge dall'etichetta
+`net.unraid.docker.icon` del `Dockerfile` (URL raw di questo repository).
+Cappello: icona «Hat» di Freepik da [Flaticon](https://www.flaticon.com/free-icon/hat_864727)
+(licenza gratuita con attribuzione). Logo Wazuh © Wazuh, Inc.
