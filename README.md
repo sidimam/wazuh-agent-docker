@@ -11,9 +11,15 @@ L'immagine ufficiale è su Amazon Linux 2023 senza `pip`; qui lo aggiungiamo con
 Pubblicata su: `ghcr.io/sidimam/wazuh-agent-docker` (tag = versione Wazuh + `latest`).
 
 ## Aggiornare a una nuova versione di Wazuh
-1. aggiorna `VERSION` (es. `4.15.0`) e, se serve, l'`ARG WAZUH_VERSION` nel `Dockerfile`;
-2. `git push`: GitHub Actions ricostruisce e pubblica il nuovo tag;
-3. su Unraid cambia il tag del container e aggiorna.
+Dal 12/12/2026 è automatico:
+1. il workflow `aggiorna` (ogni notte alle 03:17 UTC) vede una nuova versione stabile 4.x di `wazuh/wazuh-docker`, con
+   l'immagine `wazuh/wazuh-agent` già pubblicata, aggiorna `VERSION`, `Dockerfile` e `changelog.md` e pubblica il tag su GHCR;
+2. la domenica alle 04:30 lo User Script «Proxmox aggiornamento» di Unraid (RepoCasa, `scripts/unraid/proxmox_aggiorna.sh`)
+   aggiorna prima il manager su Proxmox e poi ricrea il container `wazuh-agent` con il nuovo tag (stessi parametri; se
+   l'agente non si collega torna il container di prima).
+
+A mano (per esempio una 5.x, che il workflow salta): cambia `VERSION` e `ARG WAZUH_VERSION`, `git push` (il workflow
+`build` pubblica il tag), poi aggiorna il manager e ricrea il container su Unraid.
 
 ## Icona
 `icon.png` è il logo Wazuh con un cappello: Unraid lo legge dall'etichetta
